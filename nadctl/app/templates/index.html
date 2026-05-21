@@ -1,0 +1,26 @@
+{% include '_head.html' %}
+
+<body class="p-5">
+
+    {% if status %}
+        {% set power = True if status['Power'] == 'On' else False %}
+    {% endif %}
+
+    {% include '_logo.html' %}
+
+    {% include '_buttons.html' %}
+
+    {% include '_volume_slide.html' %}
+        
+    {% include '_message_box.html' %}
+
+    {% include '_loading.html' %}
+
+    {% include '_status.html' %}
+
+    {% include '_refresh.html' %}
+
+</body>
+
+{% include '_foot.html' %}
+

@@ -1,0 +1,20 @@
+<div class="container mb-4">
+    <form method="POST" action="{{ url_for('index') }}">
+        <div class="d-grid gap-2 col-12 col-sm-10 col-md-8 col-lg-6 mx-auto">
+            {% for name, value in controls %}
+                {% set name = rename['button'].get(name, {}).get(status[name], name) %}
+                <button 
+                    type="submit" 
+                    name="control" 
+                    value="{{ value }}" 
+                    class="btnCtl_{{ value }} btn btn-primary btn-lg"
+                    {% if not power and name != 'Power On' %}
+                        disabled
+                    {% endif %}
+                >
+                    {{ name }}
+                </button>
+            {% endfor %}
+        </div>
+    </form>
+</div>

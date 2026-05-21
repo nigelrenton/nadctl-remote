@@ -1,0 +1,31 @@
+{% set vol = status['Volume'] if status['Volume'] is not none else -20 %}
+{% set vol = vol|float %}
+{% set vol_int = (vol + 80) * 2 %}
+
+<div class="container">
+    <div class="d-grid col-12 col-sm-10 col-md-8 col-lg-6 mx-auto my-3 text-center p-3 rounded divVolume">
+        <form method="POST" id="volumeForm">
+                <div class="align-items-center"> 
+                <input 
+                    type="range" 
+                    class="form-range" 
+                    min="0" 
+                    max="184" 
+                    step="1" 
+                    id="volumeSlider" 
+                    name="volume" 
+                    value="{{ vol_int|int }}"
+                    {% if not power %}
+                        disabled
+                    {% endif %}
+                >
+                {% if power %}
+                    <div class="mt-2 volumeValue">
+                        <span id="volumeValue" class="ms-3">{{ vol }}</span>dB
+                    </div>
+                {% endif %}
+                <input type="hidden" name="control" id="volumeHidden">
+            </div>
+        </form>
+    </div>
+</div>

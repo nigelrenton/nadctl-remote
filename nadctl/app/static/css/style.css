@@ -1,0 +1,161 @@
+body {
+    background-color: #363535;
+    color: white;
+}
+
+div.divMessage {
+    color: #51f55e;
+    font-size: 0.8em;
+    font-family: 'Courier New', monospace;
+    background-color: black;
+}
+
+.btn-primary {
+    color: #ffffff;
+    background-color: #555755;
+    border-color: #444444;
+}
+
+.btn-primary:hover {
+    color: #ffffff;
+    background-color: #666666;
+    border-color: #555555;
+}
+
+.btn-primary:focus {
+    color: #ffffff;
+    background-color: #666666;
+    border-color: #555555;
+    box-shadow: none;
+}
+
+.btn-primary:active,
+.btn-primary.active {
+    color: #ffffff;
+    background-color: #444444;
+    border-color: #333333;
+}
+
+.btn-primary:disabled,
+.btn-primary.disabled {
+    color: #dddddd;
+    background-color: #555755;
+    border-color: #444444;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.btn-primary:focus:hover {
+    background-color: #666666;
+    border-color: #555555;
+}
+
+/* SLIDER */
+
+/* Chrome, Safari, Edge */
+#volumeSlider::-webkit-slider-thumb {
+    -webkit-appearance: none;  /* remove default styling */
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #e0dfdf;       /* your thumb color */
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #333;    /* optional border */
+}
+
+#volumeSlider:disabled::-webkit-slider-thumb {
+    display: none;   /* hide the thumb */
+}
+
+/* Firefox */
+#volumeSlider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: #e0dfdf;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #333;
+}
+
+#volumeSlider:disabled::-moz-range-thumb {
+    background: transparent;
+    border: none;
+    width: 0;
+    height: 0;
+}
+
+/* Optional: track styling */
+#volumeSlider::-webkit-slider-runnable-track {
+    height: 6px;
+    background: #ddd;
+    border-radius: 3px;
+    width: 100%;
+}
+
+#volumeSlider::-moz-range-track {
+    height: 6px;
+    background: #ddd;
+    border-radius: 3px;
+    width: 100%;
+}
+
+div.volumeValue {
+    font-size: 20px;
+}
+
+button.btn-refresh {
+    width: 25%;
+    justify-self: end;
+    margin-top: 20px;
+}
+
+#divLoading {
+    height: 10px;
+    line-height: 10px;
+    visibility: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+#divLoading.visible {
+    opacity: 1;
+}
+
+hr.loadingBar {
+    border: none;
+    height: 8px;
+    width: 100%;
+    border-radius: 8px;
+    background: rgba(0, 100, 255, 0.05);
+    box-shadow:
+        0 0 8px rgba(0, 180, 255, 0.5),
+        0 0 16px rgba(0, 160, 255, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+hr.loadingBar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;   
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 100, 255, 0.05) 0%,
+        rgba(0, 140, 255, 0.15) 35%,
+        rgba(0, 200, 255, 0.95) 50%, 
+        rgba(0, 140, 255, 0.15) 65%,
+        rgba(0, 100, 255, 0.05) 100%
+    );
+    filter: blur(3px);  /* adds soft glow */
+    animation: lightBeam 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes lightBeam {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+}
+

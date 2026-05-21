@@ -1,0 +1,30 @@
+
+<div class="container">
+    {% if status %}
+        <div class="d-grid gap-2 col-12 col-sm-10 col-md-8 col-lg-6 mx-auto">
+            <div class="stats_hidden" style="display: none;">
+                <div id="stats_power">
+                    {% if power %}1{% else %}0{% endif %}
+                </div>
+            </div>
+            <table class="table table-dark table-bordered text-start">
+                <tbody>
+                    {% for k, v in status.items() %}
+                        <tr>
+                            <td class="fw-bold align-middle">{{ k }}</td>
+                            <td class="align-middle">
+                                {% if not power and k != 'Power' %}
+                                    -
+                                {% else %}
+                                    {{ v }}
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-center">No Status</p>
+    {% endif %}
+</div>
